@@ -30,9 +30,10 @@ export default function Navbar() {
   if (pathname === '/login') return null
 
   const handleLogout = async () => {
-    await supabase.auth.signOut()
-    router.push('/login')
-  }
+  router.push('/login') // 🔥 instant redirect first
+
+  await supabase.auth.signOut() // then logout in background
+}
 
   const toggleDropdown = (name: string) => {
     setOpenDropdown(openDropdown === name ? null : name)

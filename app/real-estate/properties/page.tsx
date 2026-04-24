@@ -58,12 +58,9 @@ export default function PropertiesPage() {
       return
     }
 
-    const imageUrls: string[] = []
+    const uploadPromises = imageFiles.map(file => uploadImage(file))
+const imageUrls = (await Promise.all(uploadPromises)).filter(Boolean)
 
-    for (const file of imageFiles) {
-      const url = await uploadImage(file)
-      if (url) imageUrls.push(url)
-    }
 
     const { error } = await supabase.from('properties').insert([
       {
@@ -92,10 +89,8 @@ export default function PropertiesPage() {
     if (imageFiles.length > 0) {
       imageUrls = []
 
-      for (const file of imageFiles) {
-        const url = await uploadImage(file)
-        if (url) imageUrls.push(url)
-      }
+      const uploadPromises = imageFiles.map(file => uploadImage(file))
+imageUrls = (await Promise.all(uploadPromises)).filter(Boolean)
     }
 
     const { error } = await supabase
